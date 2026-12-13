@@ -74,13 +74,15 @@ impl GraphStore {
     }
 
     /// Canonical portable graph JSON owned by `advect-runtime`.
-    fn _to_json(&self) -> PyResult<String> {
+    #[pyo3(name = "_to_json")]
+    fn to_json(&self) -> PyResult<String> {
         self.inner
             .to_json()
             .map_err(|error| PyValueError::new_err(error.into_message()))
     }
 
-    fn _constant_parts(&self, py: Python<'_>, node_id: NodeId) -> PyResult<ConstantParts> {
+    #[pyo3(name = "_constant_parts")]
+    fn constant_parts(&self, py: Python<'_>, node_id: NodeId) -> PyResult<ConstantParts> {
         let constant = self.inner.constants().get(&node_id).ok_or_else(|| {
             PyKeyError::new_err(format!("constant node %{node_id} has no payload"))
         })?;

@@ -8,7 +8,6 @@ license.workspace = true
 authors.workspace = true
 description = "Python-independent SSA graph and lifetime runtime for Advect"
 readme = "README.md"
-homepage.workspace = true
 repository.workspace = true
 documentation.workspace = true
 keywords.workspace = true

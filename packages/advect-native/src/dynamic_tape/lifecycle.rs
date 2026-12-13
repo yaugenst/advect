@@ -681,7 +681,8 @@ impl DynamicTape {
         Ok(self.nodes.get(index).and_then(|node| node.name.clone()))
     }
 
-    fn _diagnostic_snapshot(&self, py: Python<'_>) -> PyResult<DiagnosticSnapshot> {
+    #[pyo3(name = "_diagnostic_snapshot")]
+    fn diagnostic_snapshot(&self, py: Python<'_>) -> PyResult<DiagnosticSnapshot> {
         if self.consumed {
             return Err(payloads_released());
         }
