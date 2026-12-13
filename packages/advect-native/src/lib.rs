@@ -10,8 +10,8 @@ use staged::{
     deserialize_graph_json, execute_graph,
 };
 
-#[pymodule]
-fn _native_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+#[pymodule(name = "_native_core")]
+fn native_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add(
         "__build_profile__",
